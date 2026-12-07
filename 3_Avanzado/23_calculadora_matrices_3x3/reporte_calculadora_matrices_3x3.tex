@@ -1,0 +1,323 @@
+\documentclass[11pt,letterpaper]{article}
+% ------------------------------------------------------------
+%  Reporte de practicas
+%  Compilar en Overleaf con pdfLaTeX
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Colores ----------------
+\definecolor{vino}{HTML}{8C0047}
+\definecolor{rosa}{HTML}{D4006E}
+\definecolor{rosamedio}{HTML}{F06EA9}
+\definecolor{rosaclaro}{HTML}{FCEEF3}
+\definecolor{rosapalido}{HTML}{F9D4E4}
+\definecolor{lila}{HTML}{B58ACB}
+\definecolor{terminal}{HTML}{2B1D28}
+\definecolor{grisco}{HTML}{8A7A85}
+
+\hypersetup{colorlinks=true,linkcolor=vino,urlcolor=rosa}
+
+% ---------------- Titulos ----------------
+\titleformat{\section}{\Large\bfseries\color{vino}}{\thesection}{1em}{}[{\color{rosa}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\bfseries\color{vino}}{}{0pt}{}[.]
+\setcounter{tocdepth}{2}
+\newcommand{\bloque}[1]{\par\medskip\noindent{\large\bfseries\color{vino}#1}\par\smallskip}
+\newcommand{\planteamiento}{\par\smallskip\noindent{\bfseries\color{vino}Planteamiento.}\quad}
+\setlist[itemize]{label=\textcolor{vino}{\scriptsize$\blacksquare$}}
+
+% ---------------- Encabezado ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{vino}Reporte de pr\'acticas --- Programaci\'on B\'asica en C}
+\fancyhead[R]{\small\color{vino}BUAP --- FCC}
+\fancyfoot[C]{\color{rosa}\thepage}
+\renewcommand{\headrule}{{\color{rosa}\hrule width\headwidth height 0.4pt}}
+
+% ---------------- Codigo C ----------------
+\lstdefinestyle{codigo}{
+  language=C,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{vino},
+  commentstyle=\color{grisco}\itshape,
+  stringstyle=\color{rosa},
+  backgroundcolor=\color{rosaclaro},
+  frame=leftline, framerule=3pt, rulecolor=\color{vino},
+  numbers=left, numberstyle=\tiny\color{grisco}, numbersep=8pt,
+  xleftmargin=1.2em, framexleftmargin=1em,
+  breaklines=true, showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+% ---------------- Consola ----------------
+\lstdefinestyle{consola}{
+  basicstyle=\ttfamily\footnotesize\color{white},
+  backgroundcolor=\color{terminal},
+  frame=single, rulecolor=\color{rosa},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  xleftmargin=0.3em, xrightmargin=0.3em, framexleftmargin=0.3em, framexrightmargin=0.3em, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\newcommand{\terminal}[1]{\par\smallskip\noindent{\small\color{rosa}#1}\par\nobreak\vspace{0.1em}}
+
+% ---------------- Cajas ----------------
+\newtcolorbox{preguntas}[1][Preguntas]{enhanced,breakable,colback=rosaclaro,colframe=rosa,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+\newtcolorbox{objetivos}[1][Objetivos espec\'ificos]{enhanced,colback=rosaclaro,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+\newcommand{\fecha}{19 de noviembre de 2026}   % <- cambia aqui la fecha de entrega
+\newtcolorbox{nota}[1][Nota]{enhanced,breakable,colback=white,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+
+\begin{document}
+
+\begin{titlepage}
+\AddToShipoutPictureBG*{\begin{tikzpicture}[remember picture,overlay]
+  \fill[vino] (current page.north west) rectangle ([yshift=-4.5cm]current page.north east);
+  \fill[rosa] ([yshift=-4.5cm]current page.north west) rectangle ([yshift=-4.85cm]current page.north east);
+  \node[white,align=center] at ([yshift=-2.6cm]current page.north)
+     {\large\bfseries Benem\'erita Universidad Aut\'onoma de Puebla\\[4pt]
+      \normalsize Facultad de Ciencias de la Computaci\'on};
+  \fill[rosapalido] (current page.south west) rectangle ([yshift=2.5cm]current page.south east);
+  \fill[rosamedio] ([yshift=2.5cm]current page.south west) rectangle ([yshift=2.8cm]current page.south east);
+\end{tikzpicture}}
+\centering
+\vspace*{4.6cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{vino} Reporte de pr\'actica\par}
+\vspace{0.4cm}
+{\Large\color{rosa} Programaci\'on B\'asica. Calculadora de matrices 3x3 (Tarea 12)\par}
+\vspace{0.3cm}
+{\large\color{vino} Programa 23 \,$\cdot$\, Matrices: suma, resta, producto, transpuesta, determinante e inversa\par}
+\vspace{1cm}
+{\color{lila}\rule{0.55\textwidth}{0.6pt}\par}
+\vspace{1.6cm}
+\begin{tcolorbox}[width=0.78\textwidth,colback=rosaclaro,colframe=rosa,arc=3mm,boxrule=0.8pt,halign=center]
+  {\color{vino}\bfseries Alumna}\\ Cristal Robles Jacobo\\ Matr\'icula: 202636768\\[6pt]
+  {\color{vino}\bfseries Carrera}\\ Ingenier\'ia en Ciencia de Datos\\[6pt]
+  {\color{vino}\bfseries Profesora}\\ Abril Rivera Zurita
+\end{tcolorbox}
+\vfill
+{\color{vino} Puebla, Pue., \fecha\par}
+\vspace{2.6cm}
+\end{titlepage}
+
+
+\section{Objetivo}
+
+Construir una calculadora con men\'u que trabaje con matrices 3x3 (escritas por el usuario o elegidas entre 5 precargadas) y haga suma, resta, multiplicaci\'on por un escalar, multiplicaci\'on de matrices, determinante 2x2, transpuesta e inversa.
+
+\begin{objetivos}[Conceptos que se aplican]
+\begin{itemize}
+  \item matrices 3x3 de tipo double
+  \item funciones con matrices como par\'ametros
+  \item do-while con men\'u y switch
+  \item determinante por cofactores
+  \item inversa por el m\'etodo de la adjunta
+  \item \#define y arreglos tridimensionales
+\end{itemize}
+\end{objetivos}
+
+\begin{nota}[Nivel de dificultad]
+Avanzado \quad$\cdot$\quad Programa 23 de 24 en el orden de estudio.\end{nota}
+
+\section{Desarrollo}
+
+\subsection{Planteamiento}
+
+\planteamiento Construir una calculadora con men\'u que trabaje con matrices 3x3 (escritas por el usuario o elegidas entre 5 precargadas) y haga suma, resta, multiplicaci\'on por un escalar, multiplicaci\'on de matrices, determinante 2x2, transpuesta e inversa.
+
+\subsection{Algoritmo paso a paso}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Mostrar el men\'u y leer la opci\'on; si no se escribi\'o un n\'umero, limpiar el buffer y poner \texttt{opcion = -1}.
+  \item Con \texttt{switch} elegir la operaci\'on. Cada operaci\'on llama a \texttt{obtenerMatriz()}, que pregunta si la matriz se escribe a mano o se toma de las 5 precargadas.
+  \item Suma y resta: \texttt{R[i][j] = A[i][j] $\pm$ B[i][j]} con dos \texttt{for} anidados.
+  \item Escalar: \texttt{R[i][j] = k * A[i][j]}. Producto: \texttt{R[i][j]} es la suma de \texttt{A[i][k] * B[k][j]} (tres \texttt{for}).
+  \item Determinante 2x2: \texttt{ad - bc}, con una matriz 2x2 escrita o la esquina superior izquierda de una 3x3.
+  \item Transpuesta: \texttt{R[j][i] = A[i][j]}.
+  \item Inversa: calcular \texttt{det(A)} por cofactores; si es 0 avisar que no tiene inversa; si no, armar la matriz de cofactores, transponerla (adjunta) y dividir cada elemento entre \texttt{det}.
+  \item Repetir hasta que el usuario elija 0.
+\end{enumerate}
+
+\subsection{Diagrama de flujo}
+
+{\small\color{grisco} Simbolog\'ia: rect\'angulo redondeado verde = inicio/fin; rect\'angulo azul = proceso; rect\'angulo morado con doble l\'inea = llamada a funci\'on; paralelogramo amarillo = entrada/salida; rombo naranja = decisi\'on; l\'inea punteada = regreso del ciclo.}\par\medskip
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{diagrama_flujo_calculadora_matrices_3x3.png}
+\caption*{\small\color{vino} Diagrama de flujo del men\'u principal}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{diagrama_flujo_calculadora_funcion_inversa.png}
+\caption*{\small\color{vino} Diagrama de flujo de la funci\'on inversa()}
+\end{figure}
+
+\subsection{C\'odigo}
+
+\terminal{Archivo: \texttt{calculadora\_matrices\_3x3.c}}
+
+\lstinputlisting[style=codigo]{calculadora_matrices_3x3.c}
+
+\subsection{Resultados}
+
+Se compil\'o y ejecut\'o con:
+
+\begin{lstlisting}[style=consola]
+gcc calculadora_matrices_3x3.c -o calculadora_matrices_3x3 -lm
+./calculadora_matrices_3x3
+\end{lstlisting}
+
+\terminal{Ejecuci\'on: suma (precargadas 1 y 3), inversa de la precargada 4, determinante 2x2 de [3 2; 4 1], inversa de la precargada 5 (det = 0) y salir. Se recort\'o la lista de precargadas que se repite.}
+
+\begin{lstlisting}[style=consola]
+========== CALCULADORA DE MATRICES (3x3) ==========
+1. Suma
+2. Resta
+3. Multiplicacion con un escalar
+4. Multiplicacion de matrices
+5. Determinante 2x2
+6. Matriz transpuesta
+7. Matriz inversa
+8. Ver matrices precargadas
+0. Salir
+Selecciona una opcion: 1
+
+--- Matriz A ---
+1. Ingresar elementos
+2. Usar una matriz precargada
+Opcion: 2
+[... se muestran las 5 matrices precargadas ...]
+Elige la matriz precargada (1-5): 1
+Matriz A:
+|     1.00     2.00     3.00 |
+|     1.00     1.00     4.00 |
+|     5.00     6.00     0.00 |
+
+--- Matriz B ---
+1. Ingresar elementos
+2. Usar una matriz precargada
+Opcion: 2
+[... se muestran las 5 matrices precargadas ...]
+Elige la matriz precargada (1-5): 3
+Matriz B:
+|     1.00     0.00     0.00 |
+|     0.00     1.00     0.00 |
+|     0.00     0.00     1.00 |
+
+Resultado A + B:
+|     2.00     2.00     3.00 |
+|     1.00     2.00     4.00 |
+|     5.00     6.00     1.00 |
+
+[... menu ...]
+Selecciona una opcion: 7
+
+--- Matriz A ---
+Opcion: 2
+Elige la matriz precargada (1-5): 4
+Matriz A:
+|     4.00     7.00     2.00 |
+|     3.00     6.00     1.00 |
+|     2.00     5.00     3.00 |
+
+Determinante de A = 9.0000
+Inversa de A:
+|     1.44    -1.22    -0.56 |
+|    -0.78     0.89     0.22 |
+|     0.33    -0.67     0.33 |
+
+[... menu ...]
+Selecciona una opcion: 5
+
+1. Ingresar una matriz 2x2
+2. Usar la submatriz 2x2 (esquina superior izquierda) de una matriz 3x3
+Opcion: 1
+Ingresa los elementos de la matriz 2x2:
+  [1][1] = 3
+  [1][2] = 2
+  [2][1] = 4
+  [2][2] = 1
+
+Matriz 2x2:
+|     3.00     2.00 |
+|     4.00     1.00 |
+Determinante = (3.00)(1.00) - (2.00)(4.00) = -5.00
+
+[... menu ...]
+Selecciona una opcion: 7
+
+--- Matriz A ---
+Opcion: 2
+Elige la matriz precargada (1-5): 5
+Matriz A:
+|     1.00     2.00     3.00 |
+|     4.00     5.00     6.00 |
+|     7.00     8.00     9.00 |
+
+Determinante de A = 0.0000
+La matriz NO tiene inversa porque su determinante es 0.
+
+[... menu ...]
+Selecciona una opcion: 0
+
+Saliendo del programa...
+
+\end{lstlisting}
+
+\section{Preguntas de repaso}
+
+\begin{preguntas}
+\begin{itemize}
+  \item \textbf{¿Por qu\'e las matrices son double y no int?} Porque la inversa tiene fracciones (por ejemplo 1.44 o -0.56).
+  \item \textbf{¿Cu\'ando una matriz no tiene inversa?} Cuando su determinante es 0; la precargada 5 (1..9) es un ejemplo.
+  \item \textbf{¿Qu\'e es la adjunta?} La transpuesta de la matriz de cofactores; por eso el c\'odigo usa \texttt{cof[j][i]} y no \texttt{cof[i][j]}.
+  \item \textbf{¿Por qu\'e se compara fabs(det) < 1e-9 en lugar de det == 0?} Porque con n\'umeros decimales puede quedar un residuo muy peque\~no como 0.0000000001.
+  \item \textbf{¿Qu\'e hace la l\'inea while (getchar() != '\textbackslash n');?} Limpia lo que qued\'o escrito en el teclado cuando el usuario no escribi\'o un n\'umero.
+\end{itemize}
+\end{preguntas}
+
+\section{Observaciones y conclusi\'on}
+
+\begin{itemize}
+  \item El archivo de entrega \texttt{T12\_CristalRoblesJacobo\_PB2.c} y \texttt{calcu.c} eran id\'enticos; se dej\'o una sola copia con nombre descriptivo.
+  \item Se compil\'o con \texttt{-Wall} sin advertencias. En Linux hay que agregar \texttt{-lm} por la funci\'on \texttt{fabs}.
+  \item Comprobaci\'on de la inversa de la precargada 4: det = 9, y la primera fila de $A^{-1}$ es (13/9, -11/9, -5/9) $\approx$ (1.44, -1.22, -0.56).
+\end{itemize}
+
+Con este programa se practic\'o matrices 3x3 de tipo double, funciones con matrices como par\'ametros, do-while con men\'u y switch, determinante por cofactores, inversa por el m\'etodo de la adjunta, \#define y arreglos tridimensionales. La prueba de ejecuci\'on muestra que el programa produce los resultados esperados.
+
+\section{Bibliograf\'ia}
+\begin{thebibliography}{9}
+\bibitem{kr} Kernighan, B. W. y Ritchie, D. M. (1991). \emph{El lenguaje de programaci\'on C} (2.\textsuperscript{a} ed.). Prentice Hall Hispanoamericana.
+\bibitem{deitel} Deitel, H. M. y Deitel, P. J. (2004). \emph{C\'omo programar en C/C++ y Java} (4.\textsuperscript{a} ed.). Pearson Educaci\'on.
+\bibitem{joyanes} Joyanes Aguilar, L. y Zahonero Mart\'inez, I. (2005). \emph{Programaci\'on en C: metodolog\'ia, algoritmos y estructura de datos} (2.\textsuperscript{a} ed.). McGraw-Hill.
+\bibitem{cppref} cppreference.com. (s.f.). \emph{C reference}. Recuperado el \fecha{} de \url{https://en.cppreference.com/w/c}
+\end{thebibliography}
+
+
+\end{document}

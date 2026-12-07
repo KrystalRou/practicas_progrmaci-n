@@ -1,0 +1,50 @@
+computadora;Es un objeto electronico;Sirve para trabajar, estudiar y navegar en internet;Tiene teclado, pantalla y procesador
+teclado;Es un objeto electronico;Sirve para escribir;Tiene muchas teclas con letras y numeros
+algoritmo;Es un concepto de programacion;Es una serie de pasos ordenados;Sirve para resolver un problema, como una receta
+variable;Es un concepto de programacion;Guarda un valor en la memoria;Puede ser int, float o char
+programa;Es un concepto de programacion;Es un conjunto de instrucciones;Lo escribes en C y luego lo compilas
+internet;Es una tecnologia;Conecta computadoras de todo el mundo;La usas para buscar en Google o ver videos
+pantalla;Es un objeto electronico;Sirve para ver imagenes y texto;La tienen la television, el celular y la computadora
+elefante;Es un animal;Es el animal terrestre mas grande;Tiene trompa y colmillos
+jirafa;Es un animal;Vive en la sabana africana;Tiene el cuello muy largo
+mariposa;Es un animal;Es un insecto que vuela;Antes de tener alas de colores fue oruga
+tortuga;Es un animal;Es un reptil muy lento;Carga su casa en la espalda
+delfin;Es un animal;Vive en el mar y es mamifero;Es muy inteligente y salta fuera del agua
+pinguino;Es un animal;Es un ave que no vuela;Vive en el frio y parece que va de traje
+cocodrilo;Es un animal;Es un reptil que vive en rios;Tiene la boca enorme y llena de dientes
+guitarra;Es un instrumento musical;Se toca con los dedos o con una pua;Tiene seis cuerdas
+piano;Es un instrumento musical;Se toca con las dos manos;Tiene teclas blancas y negras
+tambor;Es un instrumento musical;Es de percusion;Se toca golpeandolo con baquetas o con las manos
+violin;Es un instrumento musical;Es de cuerda y se apoya en el hombro;Se toca con un arco
+mexico;Es un pais;Esta en America del Norte;Su capital es la CDMX
+puebla;Es una ciudad;Esta en el centro de Mexico;Es famosa por el mole y los camotes
+japon;Es un pais;Esta en Asia y esta formado por islas;Le dicen el pais del sol naciente
+canada;Es un pais;Esta en America del Norte;Esta al norte de Estados Unidos y su simbolo es una hoja de maple
+egipto;Es un pais;Esta en Africa;Ahi estan las piramides de Giza
+chocolate;Es una comida;Es un dulce;Se hace con cacao
+aguacate;Es una comida;Es un fruto verde;Es el ingrediente principal del guacamole
+tortilla;Es una comida;Se hace con maiz;Acompana casi toda la comida mexicana
+sandia;Es una comida;Es una fruta muy grande;Es verde por fuera y roja por dentro
+manzana;Es una comida;Es una fruta;Es roja o verde y le cayo a Newton
+pizza;Es una comida;Es un platillo italiano;Es redonda, con queso y se corta en rebanadas
+biblioteca;Es un lugar;Sirve para leer o estudiar;Esta llena de libros que puedes pedir prestados
+hospital;Es un lugar;Sirve para atender a los enfermos;Ahi trabajan doctores y enfermeras
+escuela;Es un lugar;Sirve para aprender;Tiene salones, maestros y alumnos
+aeropuerto;Es un lugar;Sirve para viajar lejos;Ahi despegan y aterrizan los aviones
+museo;Es un lugar;Sirve para ver arte o conocer la historia;Tiene obras y objetos en exhibicion
+planeta;Es algo del espacio;Gira alrededor de una estrella;La Tierra es uno de ellos
+galaxia;Es algo del espacio;Es un conjunto enorme de estrellas;Vivimos en la Via Lactea, que es una de ellas
+volcan;Es algo de la naturaleza;Es una montana;Puede hacer erupcion y expulsar lava
+arcoiris;Es algo de la naturaleza;Aparece en el cielo;Sale despues de la lluvia y tiene siete colores
+oceano;Es algo de la naturaleza;Es una gran masa de agua;Su agua es salada, como el Pacifico
+desierto;Es algo de la naturaleza;Es un lugar muy seco;Tiene mucha arena, cactus y casi no llueve
+bicicleta;Es un medio de transporte;No usa gasolina;Tiene dos ruedas y se mueve con pedales
+helicoptero;Es un medio de transporte;Vuela;Tiene helices arriba y puede quedarse quieto en el aire
+submarino;Es un medio de transporte;Viaja por el agua;Puede ir por debajo del agua
+cohete;Es un medio de transporte;Es muy rapido;Viaja al espacio
+matematicas;Es una materia;Se estudia en la escuela;Usa numeros, ecuaciones y formulas
+estadistica;Es una materia;Sirve para analizar datos;Es la base de la ciencia de datos
+fotografia;Es un objeto;Sirve para guardar recuerdos;Se toma con una camara o con el celular
+ajedrez;Es un juego;Se juega en un tablero;Tiene rey, reina, alfiles y peones
+futbol;Es un deporte;Se juega en equipos de once;Hay que meter el balon en la porteria
+calendario;Es un objeto;Sirve para organizar el tiempo;Muestra los dias, semanas y meses del ano

@@ -1,0 +1,244 @@
+\documentclass[11pt,letterpaper]{article}
+% ------------------------------------------------------------
+%  Reporte de practicas
+%  Compilar en Overleaf con pdfLaTeX
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Colores ----------------
+\definecolor{vino}{HTML}{8C0047}
+\definecolor{rosa}{HTML}{D4006E}
+\definecolor{rosamedio}{HTML}{F06EA9}
+\definecolor{rosaclaro}{HTML}{FCEEF3}
+\definecolor{rosapalido}{HTML}{F9D4E4}
+\definecolor{lila}{HTML}{B58ACB}
+\definecolor{terminal}{HTML}{2B1D28}
+\definecolor{grisco}{HTML}{8A7A85}
+
+\hypersetup{colorlinks=true,linkcolor=vino,urlcolor=rosa}
+
+% ---------------- Titulos ----------------
+\titleformat{\section}{\Large\bfseries\color{vino}}{\thesection}{1em}{}[{\color{rosa}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\bfseries\color{vino}}{}{0pt}{}[.]
+\setcounter{tocdepth}{2}
+\newcommand{\bloque}[1]{\par\medskip\noindent{\large\bfseries\color{vino}#1}\par\smallskip}
+\newcommand{\planteamiento}{\par\smallskip\noindent{\bfseries\color{vino}Planteamiento.}\quad}
+\setlist[itemize]{label=\textcolor{vino}{\scriptsize$\blacksquare$}}
+
+% ---------------- Encabezado ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{vino}Reporte de pr\'acticas --- Programaci\'on B\'asica en C}
+\fancyhead[R]{\small\color{vino}BUAP --- FCC}
+\fancyfoot[C]{\color{rosa}\thepage}
+\renewcommand{\headrule}{{\color{rosa}\hrule width\headwidth height 0.4pt}}
+
+% ---------------- Codigo C ----------------
+\lstdefinestyle{codigo}{
+  language=C,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{vino},
+  commentstyle=\color{grisco}\itshape,
+  stringstyle=\color{rosa},
+  backgroundcolor=\color{rosaclaro},
+  frame=leftline, framerule=3pt, rulecolor=\color{vino},
+  numbers=left, numberstyle=\tiny\color{grisco}, numbersep=8pt,
+  xleftmargin=1.2em, framexleftmargin=1em,
+  breaklines=true, showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+% ---------------- Consola ----------------
+\lstdefinestyle{consola}{
+  basicstyle=\ttfamily\footnotesize\color{white},
+  backgroundcolor=\color{terminal},
+  frame=single, rulecolor=\color{rosa},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  xleftmargin=0.3em, xrightmargin=0.3em, framexleftmargin=0.3em, framexrightmargin=0.3em, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\newcommand{\terminal}[1]{\par\smallskip\noindent{\small\color{rosa}#1}\par\nobreak\vspace{0.1em}}
+
+% ---------------- Cajas ----------------
+\newtcolorbox{preguntas}[1][Preguntas]{enhanced,breakable,colback=rosaclaro,colframe=rosa,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+\newtcolorbox{objetivos}[1][Objetivos espec\'ificos]{enhanced,colback=rosaclaro,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+\newcommand{\fecha}{9 de noviembre de 2026}   % <- cambia aqui la fecha de entrega
+\newtcolorbox{nota}[1][Nota]{enhanced,breakable,colback=white,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+
+\begin{document}
+
+\begin{titlepage}
+\AddToShipoutPictureBG*{\begin{tikzpicture}[remember picture,overlay]
+  \fill[vino] (current page.north west) rectangle ([yshift=-4.5cm]current page.north east);
+  \fill[rosa] ([yshift=-4.5cm]current page.north west) rectangle ([yshift=-4.85cm]current page.north east);
+  \node[white,align=center] at ([yshift=-2.6cm]current page.north)
+     {\large\bfseries Benem\'erita Universidad Aut\'onoma de Puebla\\[4pt]
+      \normalsize Facultad de Ciencias de la Computaci\'on};
+  \fill[rosapalido] (current page.south west) rectangle ([yshift=2.5cm]current page.south east);
+  \fill[rosamedio] ([yshift=2.5cm]current page.south west) rectangle ([yshift=2.8cm]current page.south east);
+\end{tikzpicture}}
+\centering
+\vspace*{4.6cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{vino} Reporte de pr\'actica\par}
+\vspace{0.4cm}
+{\Large\color{rosa} Programaci\'on B\'asica. MCD y MCM con el algoritmo de Euclides\par}
+\vspace{0.3cm}
+{\large\color{vino} Programa 05 \,$\cdot$\, Ciclo while: centinela, contadores, acumuladores y menús\par}
+\vspace{1cm}
+{\color{lila}\rule{0.55\textwidth}{0.6pt}\par}
+\vspace{1.6cm}
+\begin{tcolorbox}[width=0.78\textwidth,colback=rosaclaro,colframe=rosa,arc=3mm,boxrule=0.8pt,halign=center]
+  {\color{vino}\bfseries Alumna}\\ Cristal Robles Jacobo\\ Matr\'icula: 202636768\\[6pt]
+  {\color{vino}\bfseries Carrera}\\ Ingenier\'ia en Ciencia de Datos\\[6pt]
+  {\color{vino}\bfseries Profesora}\\ Abril Rivera Zurita
+\end{tcolorbox}
+\vfill
+{\color{vino} Puebla, Pue., \fecha\par}
+\vspace{2.6cm}
+\end{titlepage}
+
+
+\section{Objetivo}
+
+Calcular el máximo común divisor (MCD) y el mínimo común múltiplo (MCM) de dos números, mostrando cada paso del algoritmo de Euclides.
+
+\begin{objetivos}[Conceptos que se aplican]
+\begin{itemize}
+  \item while
+  \item algoritmo de Euclides
+  \item variable temporal
+  \item long long
+\end{itemize}
+\end{objetivos}
+
+\begin{nota}[Nivel de dificultad]
+Intermedio \quad$\cdot$\quad Programa 05 de 24 en el orden de estudio.\end{nota}
+
+\section{Desarrollo}
+
+\subsection{Planteamiento y an\'alisis}
+
+\planteamiento Se solicitan dos enteros positivos entre 1 y 1\,000\,000\,000, conservando sus valores originales. Mientras el segundo
+sea distinto de cero, se calcula el residuo del primero entre el segundo y se actualizan ambos valores. Se muestra
+cada paso y el m\'aximo com\'un divisor (MCD) al terminar. Como complemento, se calcula el m\'inimo com\'un m\'ultiplo (MCM).
+
+\bloque{An\'alisis}
+\begin{itemize}
+  \item \textbf{Entrada:} dos enteros \texttt{n1} y \texttt{n2}; se copian en \texttt{a} y \texttt{b} para no perder los originales.
+  \item \textbf{Salida:} cada paso \texttt{a \% b = r}, el MCD y el MCM.
+  \item \textbf{Ciclo:} \texttt{while (b != 0)}; se rompe porque el residuo siempre es menor que \texttt{b}, as\'i que
+  \texttt{b} disminuye hasta llegar a 0.
+\end{itemize}
+El algoritmo se basa en que $\text{MCD}(a,b) = \text{MCD}(b,\ a \bmod b)$. Para el MCM se usa
+$\text{MCM}(a,b) = \frac{a}{\text{MCD}(a,b)} \cdot b$, guardado en un \texttt{long long} porque puede llegar a $10^{18}$.
+
+\subsection{Algoritmo paso a paso}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Leer N1 y N2 y validar que estén entre 1 y 1,000,000,000.
+  \item Copiar los valores en a y b (los originales no se modifican).
+  \item Mientras b sea distinto de 0: r = a \% b, mostrar el paso, a = b, b = r.
+  \item Cuando b llega a 0, a contiene el MCD.
+  \item MCM = (N1 / MCD) * N2, usando long long para evitar desbordamiento.
+\end{enumerate}
+
+\subsection{Diagrama de flujo}
+
+{\small\color{grisco} Simbolog\'ia: rect\'angulo redondeado verde = inicio/fin; rect\'angulo azul = proceso; paralelogramo amarillo = entrada/salida; rombo naranja = decisi\'on; l\'inea punteada = regreso del ciclo; punto gris = conector.}\par\medskip
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{diagrama_flujo_mcd_mcm_euclides.png}
+\caption*{\small\color{vino} Diagrama de flujo}
+\end{figure}
+
+\subsection{C\'odigo}
+
+\terminal{Archivo: \texttt{mcd\_mcm\_euclides.c}}
+
+\lstinputlisting[style=codigo]{mcd_mcm_euclides.c}
+
+\subsection{Resultados}
+
+Se compil\'o y ejecut\'o con:
+
+\begin{lstlisting}[style=consola]
+gcc mcd_mcm_euclides.c -o mcd_mcm_euclides
+./mcd_mcm_euclides
+\end{lstlisting}
+
+\terminal{Ejecuci\'on con los datos: \texttt{48}, \texttt{18}}
+
+\begin{lstlisting}[style=consola]
+N1: 48
+N2: 18
+48 % 18 = 12
+18 % 12 = 6
+12 % 6 = 0
+MCD(48, 18): 6
+MCM(48, 18): 144
+\end{lstlisting}
+
+\section{Preguntas de repaso}
+
+\begin{preguntas}
+\begin{itemize}
+  \item \textbf{?`Qu\'e valor conserva el resultado cuando el segundo llega a cero?} El primero, \texttt{a}. En la
+  \'ultima vuelta, \texttt{a} toma el valor del \'ultimo residuo distinto de cero, que es el MCD (en el ejemplo, 6).
+  \item \textbf{?`Por qu\'e necesitas una variable temporal?} Porque \texttt{a} y \texttt{b} deben actualizarse al mismo
+  tiempo: el nuevo \texttt{a} es el viejo \texttt{b} y el nuevo \texttt{b} es \texttt{a \% b}. Si primero se hace
+  \texttt{a = b}, se pierde el valor anterior de \texttt{a} y ya no se puede calcular el residuo. Por eso el residuo se
+  guarda antes en \texttt{r}.
+  \item \textbf{?`Por qu\'e dividir antes de multiplicar reduce el riesgo de desbordamiento?} Al calcular el MCM, el
+  producto \texttt{a * b} puede ser enorme (hasta $10^{18}$) y no cabe en un \texttt{int}. Si primero se divide
+  \texttt{a} entre el MCD, el n\'umero se hace m\'as peque\~no, y al multiplicarlo despu\'es por \texttt{b} el resultado
+  intermedio nunca es mayor que el resultado final.
+\end{itemize}
+\end{preguntas}
+
+\section{Observaciones y conclusi\'on}
+
+\begin{itemize}
+  \item Primero se divide y luego se multiplica para que el resultado intermedio no sea tan grande.
+\end{itemize}
+
+Con este programa se practic\'o while, algoritmo de Euclides, variable temporal, long long. La prueba de ejecuci\'on muestra que el programa produce los resultados esperados y que valida los casos especiales que se plantearon.
+
+\section{Bibliograf\'ia}
+\begin{thebibliography}{9}
+\bibitem{kr} Kernighan, B. W. y Ritchie, D. M. (1991). \emph{El lenguaje de programaci\'on C} (2.\textsuperscript{a} ed.). Prentice Hall Hispanoamericana.
+\bibitem{deitel} Deitel, H. M. y Deitel, P. J. (2004). \emph{C\'omo programar en C/C++ y Java} (4.\textsuperscript{a} ed.). Pearson Educaci\'on.
+\bibitem{joyanes} Joyanes Aguilar, L. y Zahonero Mart\'inez, I. (2005). \emph{Programaci\'on en C: metodolog\'ia, algoritmos y estructura de datos} (2.\textsuperscript{a} ed.). McGraw-Hill.
+\bibitem{cppref} cppreference.com. (s.f.). \emph{C reference}. Recuperado el \fecha{} de \url{https://en.cppreference.com/w/c}
+\end{thebibliography}
+
+
+\end{document}

@@ -1,0 +1,293 @@
+\documentclass[11pt,letterpaper]{article}
+% ------------------------------------------------------------
+%  Reporte de practicas
+%  Compilar en Overleaf con pdfLaTeX
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Colores ----------------
+\definecolor{vino}{HTML}{8C0047}
+\definecolor{rosa}{HTML}{D4006E}
+\definecolor{rosamedio}{HTML}{F06EA9}
+\definecolor{rosaclaro}{HTML}{FCEEF3}
+\definecolor{rosapalido}{HTML}{F9D4E4}
+\definecolor{lila}{HTML}{B58ACB}
+\definecolor{terminal}{HTML}{2B1D28}
+\definecolor{grisco}{HTML}{8A7A85}
+
+\hypersetup{colorlinks=true,linkcolor=vino,urlcolor=rosa}
+
+% ---------------- Titulos ----------------
+\titleformat{\section}{\Large\bfseries\color{vino}}{\thesection}{1em}{}[{\color{rosa}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\bfseries\color{vino}}{}{0pt}{}[.]
+\setcounter{tocdepth}{2}
+\newcommand{\bloque}[1]{\par\medskip\noindent{\large\bfseries\color{vino}#1}\par\smallskip}
+\newcommand{\planteamiento}{\par\smallskip\noindent{\bfseries\color{vino}Planteamiento.}\quad}
+\setlist[itemize]{label=\textcolor{vino}{\scriptsize$\blacksquare$}}
+
+% ---------------- Encabezado ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{vino}Reporte de pr\'acticas --- Programaci\'on B\'asica en C}
+\fancyhead[R]{\small\color{vino}BUAP --- FCC}
+\fancyfoot[C]{\color{rosa}\thepage}
+\renewcommand{\headrule}{{\color{rosa}\hrule width\headwidth height 0.4pt}}
+
+% ---------------- Codigo C ----------------
+\lstdefinestyle{codigo}{
+  language=C,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{vino},
+  commentstyle=\color{grisco}\itshape,
+  stringstyle=\color{rosa},
+  backgroundcolor=\color{rosaclaro},
+  frame=leftline, framerule=3pt, rulecolor=\color{vino},
+  numbers=left, numberstyle=\tiny\color{grisco}, numbersep=8pt,
+  xleftmargin=1.2em, framexleftmargin=1em,
+  breaklines=true, showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+% ---------------- Consola ----------------
+\lstdefinestyle{consola}{
+  basicstyle=\ttfamily\footnotesize\color{white},
+  backgroundcolor=\color{terminal},
+  frame=single, rulecolor=\color{rosa},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  xleftmargin=0.3em, xrightmargin=0.3em, framexleftmargin=0.3em, framexrightmargin=0.3em, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\newcommand{\terminal}[1]{\par\smallskip\noindent{\small\color{rosa}#1}\par\nobreak\vspace{0.1em}}
+
+% ---------------- Cajas ----------------
+\newtcolorbox{preguntas}[1][Preguntas]{enhanced,breakable,colback=rosaclaro,colframe=rosa,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+\newtcolorbox{objetivos}[1][Objetivos espec\'ificos]{enhanced,colback=rosaclaro,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+\newcommand{\fecha}{9 de noviembre de 2026}   % <- cambia aqui la fecha de entrega
+\newtcolorbox{nota}[1][Nota]{enhanced,breakable,colback=white,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+
+\begin{document}
+
+\begin{titlepage}
+\AddToShipoutPictureBG*{\begin{tikzpicture}[remember picture,overlay]
+  \fill[vino] (current page.north west) rectangle ([yshift=-4.5cm]current page.north east);
+  \fill[rosa] ([yshift=-4.5cm]current page.north west) rectangle ([yshift=-4.85cm]current page.north east);
+  \node[white,align=center] at ([yshift=-2.6cm]current page.north)
+     {\large\bfseries Benem\'erita Universidad Aut\'onoma de Puebla\\[4pt]
+      \normalsize Facultad de Ciencias de la Computaci\'on};
+  \fill[rosapalido] (current page.south west) rectangle ([yshift=2.5cm]current page.south east);
+  \fill[rosamedio] ([yshift=2.5cm]current page.south west) rectangle ([yshift=2.8cm]current page.south east);
+\end{tikzpicture}}
+\centering
+\vspace*{4.6cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{vino} Reporte de pr\'actica\par}
+\vspace{0.4cm}
+{\Large\color{rosa} Programaci\'on B\'asica. Cajero automático con menú\par}
+\vspace{0.3cm}
+{\large\color{vino} Programa 06 \,$\cdot$\, Ciclo while: centinela, contadores, acumuladores y menús\par}
+\vspace{1cm}
+{\color{lila}\rule{0.55\textwidth}{0.6pt}\par}
+\vspace{1.6cm}
+\begin{tcolorbox}[width=0.78\textwidth,colback=rosaclaro,colframe=rosa,arc=3mm,boxrule=0.8pt,halign=center]
+  {\color{vino}\bfseries Alumna}\\ Cristal Robles Jacobo\\ Matr\'icula: 202636768\\[6pt]
+  {\color{vino}\bfseries Carrera}\\ Ingenier\'ia en Ciencia de Datos\\[6pt]
+  {\color{vino}\bfseries Profesora}\\ Abril Rivera Zurita
+\end{tcolorbox}
+\vfill
+{\color{vino} Puebla, Pue., \fecha\par}
+\vspace{2.6cm}
+\end{titlepage}
+
+
+\section{Objetivo}
+
+Simular un cajero con saldo inicial de \$1000 que permite consultar, depositar y retirar (máximo 3 retiros), repitiendo el menú hasta elegir 0 (Salir).
+
+\begin{objetivos}[Conceptos que se aplican]
+\begin{itemize}
+  \item while con menú
+  \item if / else if
+  \item contadores
+  \item límite de retiros
+  \item validación
+\end{itemize}
+\end{objetivos}
+
+\begin{nota}[Nivel de dificultad]
+Intermedio \quad$\cdot$\quad Programa 06 de 24 en el orden de estudio.\end{nota}
+
+\section{Desarrollo}
+
+\subsection{Planteamiento y an\'alisis}
+
+\planteamiento Un cajero inicia con saldo de \$1000 y repite un men\'u: 1 consultar, 2 depositar, 3 retirar y 0 salir. Los
+dep\'ositos y retiros deben ser mayores que cero y no superar \$1\,000\,000 por operaci\'on; se rechazan los retiros
+mayores al saldo. Una opci\'on inv\'alida vuelve a mostrar el men\'u. Al salir se informa el saldo y el n\'umero de
+operaciones exitosas que modificaron el saldo.
+
+\textbf{Modificaci\'on:} se limita a tres retiros exitosos por sesi\'on. Las consultas y los intentos rechazados no
+consumen ese l\'imite.
+
+\bloque{An\'alisis}
+\begin{itemize}
+  \item \textbf{Entrada:} la opci\'on del men\'u y, si aplica, la cantidad a depositar o retirar.
+  \item \textbf{Salida:} el saldo despu\'es de cada operaci\'on, los mensajes de error y el resumen final.
+  \item \textbf{Ciclo:} \texttt{while (opcion != 0)}; la variable \texttt{opcion} empieza en $-1$ para que el ciclo
+  entre la primera vez, y se rompe cuando el usuario elige 0.
+  \item \textbf{Contadores:} \texttt{operaciones} (dep\'ositos y retiros exitosos) y \texttt{retiros} (m\'aximo 3).
+\end{itemize}
+Las opciones se distinguen con una cadena de \texttt{if} / \texttt{else if}. El saldo se guarda en un
+\texttt{double} para mostrar centavos con \texttt{\%.2f}.
+
+\subsection{Algoritmo paso a paso}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Iniciar saldo = 1000, opcion = -1 (para entrar al ciclo), operaciones = 0, retiros = 0.
+  \item Mientras opcion sea distinta de 0, mostrar el menú y leer la opción.
+  \item Opción 1: mostrar el saldo.
+  \item Opción 2: leer la cantidad; si es válida se suma al saldo y se cuenta la operación.
+  \item Opción 3: si ya hay 3 retiros se avisa del límite; si no, se valida la cantidad y que haya fondos, se resta y se cuentan operación y retiro.
+  \item Otra opción distinta de 0: ``Opcion invalida''.
+  \item Al salir se muestran el saldo final y el número de operaciones.
+\end{enumerate}
+
+\subsection{Diagrama de flujo}
+
+{\small\color{grisco} Simbolog\'ia: rect\'angulo redondeado verde = inicio/fin; rect\'angulo azul = proceso; paralelogramo amarillo = entrada/salida; rombo naranja = decisi\'on; l\'inea punteada = regreso del ciclo; punto gris = conector.}\par\medskip
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{diagrama_flujo_cajero_automatico.png}
+\caption*{\small\color{vino} Diagrama de flujo}
+\end{figure}
+
+\subsection{C\'odigo}
+
+\terminal{Archivo: \texttt{cajero\_automatico.c}}
+
+\lstinputlisting[style=codigo]{cajero_automatico.c}
+
+\subsection{Resultados}
+
+Se compil\'o y ejecut\'o con:
+
+\begin{lstlisting}[style=consola]
+gcc cajero_automatico.c -o cajero_automatico
+./cajero_automatico
+\end{lstlisting}
+
+\terminal{Ejecuci\'on con los datos: \texttt{1}, \texttt{2}, \texttt{500}, \texttt{3}, \texttt{200}, \texttt{3}, \texttt{2000}, \texttt{4}, \texttt{0}}
+
+\begin{lstlisting}[style=consola]
+
+--- CAJERO ---
+1. Consultar
+2. Depositar
+3. Retirar
+0. Salir
+Opcion: 1
+Saldo: $1000.00
+
+--- CAJERO ---
+1. Consultar
+2. Depositar
+3. Retirar
+0. Salir
+Opcion: 2
+Deposito: 500
+Saldo: $1500.00
+
+--- CAJERO ---
+1. Consultar
+2. Depositar
+3. Retirar
+0. Salir
+Opcion: 3
+Retiro: 200
+Saldo: $1300.00
+
+--- CAJERO ---
+1. Consultar
+2. Depositar
+3. Retirar
+0. Salir
+Opcion: 3
+Retiro: 2000
+Fondos insuficientes
+
+--- CAJERO ---
+1. Consultar
+2. Depositar
+3. Retirar
+0. Salir
+Opcion: 4
+Opcion invalida
+
+--- CAJERO ---
+1. Consultar
+2. Depositar
+3. Retirar
+0. Salir
+Opcion: 0
+Saldo final: $1300.00; operaciones: 2
+\end{lstlisting}
+
+\section{Preguntas de repaso}
+
+\begin{preguntas}
+\begin{itemize}
+  \item \textbf{?`Qu\'e mantiene activo el men\'u?} La condici\'on del ciclo, \texttt{while (opcion != 0)}. Mientras el
+  usuario no elija 0, el men\'u se vuelve a mostrar.
+  \item \textbf{?`En qu\'e momento se incrementa el contador de operaciones?} Solo despu\'es de un dep\'osito o retiro
+  \emph{exitoso}, justo en el momento en que el saldo cambia. Los intentos rechazados no lo aumentan.
+  \item \textbf{?`Una consulta debe modificar el saldo?} No. La consulta solo muestra el saldo; por eso tampoco cuenta
+  como operaci\'on ni consume el l\'imite de retiros.
+\end{itemize}
+\end{preguntas}
+
+\section{Observaciones y conclusi\'on}
+
+\begin{itemize}
+  \item opcion empieza en -1 para garantizar que el while se ejecute la primera vez.
+  \item El límite de 3 retiros se controla con un contador (retiros).
+\end{itemize}
+
+Con este programa se practic\'o while con menú, if / else if, contadores, límite de retiros, validación. La prueba de ejecuci\'on muestra que el programa produce los resultados esperados y que valida los casos especiales que se plantearon.
+
+\section{Bibliograf\'ia}
+\begin{thebibliography}{9}
+\bibitem{kr} Kernighan, B. W. y Ritchie, D. M. (1991). \emph{El lenguaje de programaci\'on C} (2.\textsuperscript{a} ed.). Prentice Hall Hispanoamericana.
+\bibitem{deitel} Deitel, H. M. y Deitel, P. J. (2004). \emph{C\'omo programar en C/C++ y Java} (4.\textsuperscript{a} ed.). Pearson Educaci\'on.
+\bibitem{joyanes} Joyanes Aguilar, L. y Zahonero Mart\'inez, I. (2005). \emph{Programaci\'on en C: metodolog\'ia, algoritmos y estructura de datos} (2.\textsuperscript{a} ed.). McGraw-Hill.
+\bibitem{cppref} cppreference.com. (s.f.). \emph{C reference}. Recuperado el \fecha{} de \url{https://en.cppreference.com/w/c}
+\end{thebibliography}
+
+
+\end{document}

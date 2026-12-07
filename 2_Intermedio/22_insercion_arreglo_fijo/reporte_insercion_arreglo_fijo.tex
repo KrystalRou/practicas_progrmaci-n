@@ -1,0 +1,224 @@
+\documentclass[11pt,letterpaper]{article}
+% ------------------------------------------------------------
+%  Reporte de practicas
+%  Compilar en Overleaf con pdfLaTeX
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Colores ----------------
+\definecolor{vino}{HTML}{8C0047}
+\definecolor{rosa}{HTML}{D4006E}
+\definecolor{rosamedio}{HTML}{F06EA9}
+\definecolor{rosaclaro}{HTML}{FCEEF3}
+\definecolor{rosapalido}{HTML}{F9D4E4}
+\definecolor{lila}{HTML}{B58ACB}
+\definecolor{terminal}{HTML}{2B1D28}
+\definecolor{grisco}{HTML}{8A7A85}
+
+\hypersetup{colorlinks=true,linkcolor=vino,urlcolor=rosa}
+
+% ---------------- Titulos ----------------
+\titleformat{\section}{\Large\bfseries\color{vino}}{\thesection}{1em}{}[{\color{rosa}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\bfseries\color{vino}}{}{0pt}{}[.]
+\setcounter{tocdepth}{2}
+\newcommand{\bloque}[1]{\par\medskip\noindent{\large\bfseries\color{vino}#1}\par\smallskip}
+\newcommand{\planteamiento}{\par\smallskip\noindent{\bfseries\color{vino}Planteamiento.}\quad}
+\setlist[itemize]{label=\textcolor{vino}{\scriptsize$\blacksquare$}}
+
+% ---------------- Encabezado ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{vino}Reporte de pr\'acticas --- Programaci\'on B\'asica en C}
+\fancyhead[R]{\small\color{vino}BUAP --- FCC}
+\fancyfoot[C]{\color{rosa}\thepage}
+\renewcommand{\headrule}{{\color{rosa}\hrule width\headwidth height 0.4pt}}
+
+% ---------------- Codigo C ----------------
+\lstdefinestyle{codigo}{
+  language=C,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{vino},
+  commentstyle=\color{grisco}\itshape,
+  stringstyle=\color{rosa},
+  backgroundcolor=\color{rosaclaro},
+  frame=leftline, framerule=3pt, rulecolor=\color{vino},
+  numbers=left, numberstyle=\tiny\color{grisco}, numbersep=8pt,
+  xleftmargin=1.2em, framexleftmargin=1em,
+  breaklines=true, showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+% ---------------- Consola ----------------
+\lstdefinestyle{consola}{
+  basicstyle=\ttfamily\footnotesize\color{white},
+  backgroundcolor=\color{terminal},
+  frame=single, rulecolor=\color{rosa},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  xleftmargin=0.3em, xrightmargin=0.3em, framexleftmargin=0.3em, framexrightmargin=0.3em, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\newcommand{\terminal}[1]{\par\smallskip\noindent{\small\color{rosa}#1}\par\nobreak\vspace{0.1em}}
+
+% ---------------- Cajas ----------------
+\newtcolorbox{preguntas}[1][Preguntas]{enhanced,breakable,colback=rosaclaro,colframe=rosa,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+\newtcolorbox{objetivos}[1][Objetivos espec\'ificos]{enhanced,colback=rosaclaro,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+\newcommand{\fecha}{19 de noviembre de 2026}   % <- cambia aqui la fecha de entrega
+\newtcolorbox{nota}[1][Nota]{enhanced,breakable,colback=white,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+
+\begin{document}
+
+\begin{titlepage}
+\AddToShipoutPictureBG*{\begin{tikzpicture}[remember picture,overlay]
+  \fill[vino] (current page.north west) rectangle ([yshift=-4.5cm]current page.north east);
+  \fill[rosa] ([yshift=-4.5cm]current page.north west) rectangle ([yshift=-4.85cm]current page.north east);
+  \node[white,align=center] at ([yshift=-2.6cm]current page.north)
+     {\large\bfseries Benem\'erita Universidad Aut\'onoma de Puebla\\[4pt]
+      \normalsize Facultad de Ciencias de la Computaci\'on};
+  \fill[rosapalido] (current page.south west) rectangle ([yshift=2.5cm]current page.south east);
+  \fill[rosamedio] ([yshift=2.5cm]current page.south west) rectangle ([yshift=2.8cm]current page.south east);
+\end{tikzpicture}}
+\centering
+\vspace*{4.6cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{vino} Reporte de pr\'actica\par}
+\vspace{0.4cm}
+{\Large\color{rosa} Programaci\'on B\'asica. Ordenamiento por inserci\'on de un arreglo fijo\par}
+\vspace{0.3cm}
+{\large\color{vino} Programa 22 \,$\cdot$\, M\'etodos de ordenamiento: inserci\'on\par}
+\vspace{1cm}
+{\color{lila}\rule{0.55\textwidth}{0.6pt}\par}
+\vspace{1.6cm}
+\begin{tcolorbox}[width=0.78\textwidth,colback=rosaclaro,colframe=rosa,arc=3mm,boxrule=0.8pt,halign=center]
+  {\color{vino}\bfseries Alumna}\\ Cristal Robles Jacobo\\ Matr\'icula: 202636768\\[6pt]
+  {\color{vino}\bfseries Carrera}\\ Ingenier\'ia en Ciencia de Datos\\[6pt]
+  {\color{vino}\bfseries Profesora}\\ Abril Rivera Zurita
+\end{tcolorbox}
+\vfill
+{\color{vino} Puebla, Pue., \fecha\par}
+\vspace{2.6cm}
+\end{titlepage}
+
+
+\section{Objetivo}
+
+Ordenar de menor a mayor un arreglo de 5 enteros ya escrito en el c\'odigo usando el m\'etodo de inserci\'on, mostrando el arreglo antes y despu\'es.
+
+\begin{objetivos}[Conceptos que se aplican]
+\begin{itemize}
+  \item m\'etodo de inserci\'on
+  \item for
+  \item while con dos condiciones
+  \item arreglo inicializado
+\end{itemize}
+\end{objetivos}
+
+\begin{nota}[Nivel de dificultad]
+Intermedio \quad$\cdot$\quad Programa 22 de 24 en el orden de estudio.\end{nota}
+
+\section{Desarrollo}
+
+\subsection{Planteamiento}
+
+\planteamiento Ordenar de menor a mayor un arreglo de 5 enteros ya escrito en el c\'odigo usando el m\'etodo de inserci\'on, mostrando el arreglo antes y despu\'es.
+
+\subsection{Algoritmo paso a paso}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Declarar \texttt{numeros[5] = \{8, 3, 5, 1, 4\}} y mostrarlo.
+  \item Para cada posici\'on \texttt{i} desde 1 hasta 4, guardar \texttt{actual = numeros[i]} y empezar con \texttt{j = i - 1}.
+  \item Mientras \texttt{j >= 0} y \texttt{numeros[j] > actual}, recorrer \texttt{numeros[j]} una posici\'on a la derecha y restar 1 a \texttt{j}.
+  \item Cuando el \texttt{while} termina, colocar \texttt{actual} en \texttt{numeros[j + 1]}.
+  \item Al terminar el \texttt{for}, mostrar el arreglo ordenado.
+\end{enumerate}
+
+\subsection{Diagrama de flujo}
+
+{\small\color{grisco} Simbolog\'ia: rect\'angulo redondeado verde = inicio/fin; rect\'angulo azul = proceso; rect\'angulo morado con doble l\'inea = llamada a funci\'on; paralelogramo amarillo = entrada/salida; rombo naranja = decisi\'on; l\'inea punteada = regreso del ciclo.}\par\medskip
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{diagrama_flujo_insercion_arreglo_fijo.png}
+\caption*{\small\color{vino} Diagrama de flujo}
+\end{figure}
+
+\subsection{C\'odigo}
+
+\terminal{Archivo: \texttt{insercion\_arreglo\_fijo.c}}
+
+\lstinputlisting[style=codigo]{insercion_arreglo_fijo.c}
+
+\subsection{Resultados}
+
+Se compil\'o y ejecut\'o con:
+
+\begin{lstlisting}[style=consola]
+gcc insercion_arreglo_fijo.c -o insercion_arreglo_fijo
+./insercion_arreglo_fijo
+\end{lstlisting}
+
+\terminal{Ejecuci\'on (los datos ya est\'an en el programa)}
+
+\begin{lstlisting}[style=consola]
+Arreglo original:
+8 3 5 1 4 
+
+Arreglo ordenado:
+1 3 4 5 8 
+\end{lstlisting}
+
+\section{Preguntas de repaso}
+
+\begin{preguntas}
+\begin{itemize}
+  \item \textbf{¿Por qu\'e el for empieza en i = 1?} Porque un solo elemento (la posici\'on 0) ya est\'a ordenado; se inserta desde el segundo.
+  \item \textbf{¿Para qu\'e sirve la variable actual?} Guarda el n\'umero que se va a acomodar para no perderlo cuando los mayores se recorren a la derecha.
+  \item \textbf{¿Por qu\'e se revisa j >= 0 antes que numeros[j] > actual?} Para no leer \texttt{numeros[-1]}, que est\'a fuera del arreglo.
+  \item \textbf{¿Cu\'antas comparaciones hace en el peor caso?} Con n elementos, n(n-1)/2; con 5 son 10.
+\end{itemize}
+\end{preguntas}
+
+\section{Observaciones y conclusi\'on}
+
+\begin{itemize}
+  \item Es la versi\'on m\'as corta del programa 13: no usa funciones ni pide datos, por eso sirve para rastrear el algoritmo a mano.
+  \item El archivo original estaba guardado con codificaci\'on Latin-1 (los acentos de los comentarios sal\'ian como s\'imbolos raros). Se convirti\'o a UTF-8. La copia anterior (\texttt{main copy.c}) se guard\'o en 99\_Versiones\_anteriores\_y\_duplicados.
+\end{itemize}
+
+Con este programa se practic\'o m\'etodo de inserci\'on, for, while con dos condiciones, arreglo inicializado. La prueba de ejecuci\'on muestra que el programa produce los resultados esperados.
+
+\section{Bibliograf\'ia}
+\begin{thebibliography}{9}
+\bibitem{kr} Kernighan, B. W. y Ritchie, D. M. (1991). \emph{El lenguaje de programaci\'on C} (2.\textsuperscript{a} ed.). Prentice Hall Hispanoamericana.
+\bibitem{deitel} Deitel, H. M. y Deitel, P. J. (2004). \emph{C\'omo programar en C/C++ y Java} (4.\textsuperscript{a} ed.). Pearson Educaci\'on.
+\bibitem{joyanes} Joyanes Aguilar, L. y Zahonero Mart\'inez, I. (2005). \emph{Programaci\'on en C: metodolog\'ia, algoritmos y estructura de datos} (2.\textsuperscript{a} ed.). McGraw-Hill.
+\bibitem{cppref} cppreference.com. (s.f.). \emph{C reference}. Recuperado el \fecha{} de \url{https://en.cppreference.com/w/c}
+\end{thebibliography}
+
+
+\end{document}

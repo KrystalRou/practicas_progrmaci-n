@@ -1,0 +1,261 @@
+\documentclass[11pt,letterpaper]{article}
+% ------------------------------------------------------------
+%  Reporte de practicas
+%  Compilar en Overleaf con pdfLaTeX
+% ------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------- Colores ----------------
+\definecolor{vino}{HTML}{8C0047}
+\definecolor{rosa}{HTML}{D4006E}
+\definecolor{rosamedio}{HTML}{F06EA9}
+\definecolor{rosaclaro}{HTML}{FCEEF3}
+\definecolor{rosapalido}{HTML}{F9D4E4}
+\definecolor{lila}{HTML}{B58ACB}
+\definecolor{terminal}{HTML}{2B1D28}
+\definecolor{grisco}{HTML}{8A7A85}
+
+\hypersetup{colorlinks=true,linkcolor=vino,urlcolor=rosa}
+
+% ---------------- Titulos ----------------
+\titleformat{\section}{\Large\bfseries\color{vino}}{\thesection}{1em}{}[{\color{rosa}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{vino}}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}[runin]{\bfseries\color{vino}}{}{0pt}{}[.]
+\setcounter{tocdepth}{2}
+\newcommand{\bloque}[1]{\par\medskip\noindent{\large\bfseries\color{vino}#1}\par\smallskip}
+\newcommand{\planteamiento}{\par\smallskip\noindent{\bfseries\color{vino}Planteamiento.}\quad}
+\setlist[itemize]{label=\textcolor{vino}{\scriptsize$\blacksquare$}}
+
+% ---------------- Encabezado ----------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{vino}Reporte de pr\'acticas --- Programaci\'on B\'asica en C}
+\fancyhead[R]{\small\color{vino}BUAP --- FCC}
+\fancyfoot[C]{\color{rosa}\thepage}
+\renewcommand{\headrule}{{\color{rosa}\hrule width\headwidth height 0.4pt}}
+
+% ---------------- Codigo C ----------------
+\lstdefinestyle{codigo}{
+  language=C,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{vino},
+  commentstyle=\color{grisco}\itshape,
+  stringstyle=\color{rosa},
+  backgroundcolor=\color{rosaclaro},
+  frame=leftline, framerule=3pt, rulecolor=\color{vino},
+  numbers=left, numberstyle=\tiny\color{grisco}, numbersep=8pt,
+  xleftmargin=1.2em, framexleftmargin=1em,
+  breaklines=true, showstringspaces=false, tabsize=4,
+  columns=fullflexible, keepspaces=true, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+% ---------------- Consola ----------------
+\lstdefinestyle{consola}{
+  basicstyle=\ttfamily\footnotesize\color{white},
+  backgroundcolor=\color{terminal},
+  frame=single, rulecolor=\color{rosa},
+  breaklines=true, columns=fullflexible, keepspaces=true,
+  xleftmargin=0.3em, xrightmargin=0.3em, framexleftmargin=0.3em, framexrightmargin=0.3em, upquote=true,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+  {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\newcommand{\terminal}[1]{\par\smallskip\noindent{\small\color{rosa}#1}\par\nobreak\vspace{0.1em}}
+
+% ---------------- Cajas ----------------
+\newtcolorbox{preguntas}[1][Preguntas]{enhanced,breakable,colback=rosaclaro,colframe=rosa,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+\newtcolorbox{objetivos}[1][Objetivos espec\'ificos]{enhanced,colback=rosaclaro,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+\newcommand{\fecha}{19 de noviembre de 2026}   % <- cambia aqui la fecha de entrega
+\newtcolorbox{nota}[1][Nota]{enhanced,breakable,colback=white,colframe=rosamedio,
+  coltitle=white,fonttitle=\bfseries,title=#1,arc=2mm,boxrule=0.8pt}
+
+
+\begin{document}
+
+\begin{titlepage}
+\AddToShipoutPictureBG*{\begin{tikzpicture}[remember picture,overlay]
+  \fill[vino] (current page.north west) rectangle ([yshift=-4.5cm]current page.north east);
+  \fill[rosa] ([yshift=-4.5cm]current page.north west) rectangle ([yshift=-4.85cm]current page.north east);
+  \node[white,align=center] at ([yshift=-2.6cm]current page.north)
+     {\large\bfseries Benem\'erita Universidad Aut\'onoma de Puebla\\[4pt]
+      \normalsize Facultad de Ciencias de la Computaci\'on};
+  \fill[rosapalido] (current page.south west) rectangle ([yshift=2.5cm]current page.south east);
+  \fill[rosamedio] ([yshift=2.5cm]current page.south west) rectangle ([yshift=2.8cm]current page.south east);
+\end{tikzpicture}}
+\centering
+\vspace*{4.6cm}
+{\fontsize{30}{36}\selectfont\bfseries\color{vino} Reporte de pr\'actica\par}
+\vspace{0.4cm}
+{\Large\color{rosa} Programaci\'on B\'asica. Torneo de ahorcado (edici\'on arcade)\par}
+\vspace{0.3cm}
+{\large\color{vino} Programa 24 \,$\cdot$\, Proyecto: estructuras, archivos, cadenas y break/continue\par}
+\vspace{1cm}
+{\color{lila}\rule{0.55\textwidth}{0.6pt}\par}
+\vspace{1.6cm}
+\begin{tcolorbox}[width=0.78\textwidth,colback=rosaclaro,colframe=rosa,arc=3mm,boxrule=0.8pt,halign=center]
+  {\color{vino}\bfseries Alumna}\\ Cristal Robles Jacobo\\ Matr\'icula: 202636768\\[6pt]
+  {\color{vino}\bfseries Carrera}\\ Ingenier\'ia en Ciencia de Datos\\[6pt]
+  {\color{vino}\bfseries Profesora}\\ Abril Rivera Zurita
+\end{tcolorbox}
+\vfill
+{\color{vino} Puebla, Pue., \fecha\par}
+\vspace{2.6cm}
+\end{titlepage}
+
+
+\section{Objetivo}
+
+Programar un torneo de ahorcado para 2 a 4 jugadores que lee las palabras y sus pistas de un archivo, lleva puntos por rondas, resuelve empates con muerte s\'ubita y guarda al ganador en un historial.
+
+\begin{objetivos}[Conceptos que se aplican]
+\begin{itemize}
+  \item struct y arreglos de struct
+  \item archivos de texto (fopen, fgets, fprintf)
+  \item cadenas (strcmp, strchr, strtok, strlen)
+  \item while(1) con break y continue
+  \item n\'umeros aleatorios sin repetir
+  \item funciones con apuntadores a struct
+  \item colores ANSI
+\end{itemize}
+\end{objetivos}
+
+\begin{nota}[Nivel de dificultad]
+Avanzado \quad$\cdot$\quad Programa 24 de 24 en el orden de estudio.\end{nota}
+
+\section{Desarrollo}
+
+\subsection{Planteamiento}
+
+\planteamiento Programar un torneo de ahorcado para 2 a 4 jugadores que lee las palabras y sus pistas de un archivo, lleva puntos por rondas, resuelve empates con muerte s\'ubita y guarda al ganador en un historial.
+
+\subsection{Algoritmo paso a paso}
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Activar colores, iniciar \texttt{srand} y cargar \texttt{palabras.txt} (cada l\'inea: palabra;categor\'ia;pista 1;pista 2). Si no hay palabras, mostrar error y terminar.
+  \item Mostrar el men\'u: reglas, jugar torneo, historial (HIGH SCORES) o salir.
+  \item En el torneo: leer de 2 a 4 jugadores (matr\'icula de 9 d\'igitos y nombre) y de 1 a 5 rondas.
+  \item En cada ronda, cada jugador juega un turno con una palabra al azar que no haya salido antes.
+  \item En el turno (\texttt{while(1)}): dibujar el mu\~neco y la palabra oculta; leer una letra, la palabra completa o \texttt{?} para pedir pista (cuesta una vida). Con \texttt{continue} se ignoran entradas vac\'ias, repetidas o que no son letras.
+  \item Si ya no hay guiones gana $10 + (7 - \text{fallos})$ puntos; si llega a 7 fallos pierde el turno.
+  \item Al final buscar el puntaje m\'aximo; si hay empate, los empatados juegan otra palabra hasta que quede uno.
+  \item Mostrar al ganador y guardarlo en \texttt{historial.txt}.
+\end{enumerate}
+
+\subsection{Diagrama de flujo}
+
+{\small\color{grisco} Simbolog\'ia: rect\'angulo redondeado verde = inicio/fin; rect\'angulo azul = proceso; rect\'angulo morado con doble l\'inea = llamada a funci\'on; paralelogramo amarillo = entrada/salida; rombo naranja = decisi\'on; l\'inea punteada = regreso del ciclo.}\par\medskip
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{diagrama_flujo_torneo_ahorcado.png}
+\caption*{\small\color{vino} Programa principal}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{diagrama_flujo_torneo_funcion_jugar_torneo.png}
+\caption*{\small\color{vino} Funci\'on jugar\_torneo()}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{diagrama_flujo_torneo_funcion_jugar_turno.png}
+\caption*{\small\color{vino} Funci\'on jugar\_turno()}
+\end{figure}
+
+\subsection{C\'odigo}
+
+\terminal{Archivo: \texttt{torneo\_ahorcado.c}}
+
+\lstinputlisting[style=codigo]{torneo_ahorcado.c}
+
+\subsection{Resultados}
+
+Se compil\'o y ejecut\'o con:
+
+\begin{lstlisting}[style=consola]
+gcc torneo_ahorcado.c -o torneo_ahorcado
+./torneo_ahorcado
+\end{lstlisting}
+
+\terminal{Pantalla de inicio y men\'u (se eligi\'o 4 para salir; los colores no se ven en el reporte)}
+
+\begin{lstlisting}[style=consola]
+      _    _   _  ___  ____   ____    _    ____   ___
+     / \  | | | |/ _ \|  _ \ / ___|  / \  |  _ \ / _ \
+    / _ \ | |_| | | | | |_) | |     / _ \ | | | | | | |
+   / ___ \|  _  | |_| |  _ <| |___ / ___ \| |_| | |_| |
+  /_/   \_\_| |_|\___/|_| \_\\____/_/   \_\____/ \___/
+              T O R N E O   
+              Se cargaron 50 palabras del banco.
+            PRESS START (ENTER)
+
+      _    _   _  ___  ____   ____    _    ____   ___
+     / \  | | | |/ _ \|  _ \ / ___|  / \  |  _ \ / _ \
+    / _ \ | |_| | | | | |_) | |     / _ \ | | | | | | |
+   / ___ \|  _  | |_| |  _ <| |___ / ___ \| |_| | |_| |
+  /_/   \_\_| |_|\___/|_| \_\\____/_/   \_\____/ \___/
+   +==================================+
+   |   1. Ver reglas del juego        |
+   |   2. Jugar un torneo             |
+   |   3. HIGH SCORES (historial)     |
+   |   4. Salir                       |
+   +==================================+
+   Elija una opcion: 4
+
+   GAME OVER... Gracias por jugar!
+
+\end{lstlisting}
+
+\section{Preguntas de repaso}
+
+\begin{preguntas}
+\begin{itemize}
+  \item \textbf{¿Para qu\'e sirve el struct Jugador?} Para guardar juntos la matr\'icula, nombre, puntos, aciertos y fallos de cada jugador.
+  \item \textbf{¿C\'omo se evita repetir palabras?} Con el arreglo \texttt{usadas[]}: se marca con 1 cada palabra que ya sali\'o.
+  \item \textbf{¿Qu\'e diferencia hay entre break y continue en jugar\_turno?} \texttt{continue} regresa al inicio del \texttt{while(1)} sin revisar si gan\'o o perdi\'o; el ciclo termina con \texttt{return} al ganar o perder.
+  \item \textbf{¿Por qu\'e se pasa \&jugadores[i] a jugar\_turno?} Para que la funci\'on modifique los puntos del jugador original y no de una copia.
+  \item \textbf{¿Qu\'e pasa si falta palabras.txt?} \texttt{cargar\_palabras()} regresa 0 y el programa termina con un mensaje de error.
+\end{itemize}
+\end{preguntas}
+
+\section{Observaciones y conclusi\'on}
+
+\begin{itemize}
+  \item El programa necesita \texttt{palabras.txt} en la misma carpeta. El archivo \texttt{historial.txt} se crea solo al terminar el primer torneo.
+  \item Hab\'ia dos versiones: la de la carpeta Ahorcado (m\'as reciente) y otra en la ra\'iz que solo cambiaba comentarios. Se dej\'o la reciente y la otra se guard\'o en 99\_Versiones\_anteriores\_y\_duplicados.
+  \item Tambi\'en se conserv\'o el reporte que ya ten\'ias como \texttt{reporte\_torneo\_ahorcado\_entregado.pdf}.
+\end{itemize}
+
+Con este programa se practic\'o struct y arreglos de struct, archivos de texto (fopen, fgets, fprintf), cadenas (strcmp, strchr, strtok, strlen), while(1) con break y continue, n\'umeros aleatorios sin repetir, funciones con apuntadores a struct, colores ANSI. La prueba de ejecuci\'on muestra que el programa produce los resultados esperados.
+
+\section{Bibliograf\'ia}
+\begin{thebibliography}{9}
+\bibitem{kr} Kernighan, B. W. y Ritchie, D. M. (1991). \emph{El lenguaje de programaci\'on C} (2.\textsuperscript{a} ed.). Prentice Hall Hispanoamericana.
+\bibitem{deitel} Deitel, H. M. y Deitel, P. J. (2004). \emph{C\'omo programar en C/C++ y Java} (4.\textsuperscript{a} ed.). Pearson Educaci\'on.
+\bibitem{joyanes} Joyanes Aguilar, L. y Zahonero Mart\'inez, I. (2005). \emph{Programaci\'on en C: metodolog\'ia, algoritmos y estructura de datos} (2.\textsuperscript{a} ed.). McGraw-Hill.
+\bibitem{cppref} cppreference.com. (s.f.). \emph{C reference}. Recuperado el \fecha{} de \url{https://en.cppreference.com/w/c}
+\end{thebibliography}
+
+
+\end{document}
